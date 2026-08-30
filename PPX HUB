@@ -1,0 +1,644 @@
+-- ==========================================
+-- PPX HUB [x999 Ultimate Edition - 16:9 Fixed]
+-- ==========================================
+
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+
+local guiParent = gethui and gethui() or CoreGui
+if guiParent:FindFirstChild("PPXHub_Ultimate_169") then
+    guiParent.PPXHub_Ultimate_169:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PPXHub_Ultimate_169"
+ScreenGui.Parent = guiParent
+ScreenGui.ResetOnSpawn = false
+
+-- Main Frame (16:9)
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 560, 0, 315)
+MainFrame.Position = UDim2.new(0.5, -280, 0.5, -157.5)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+local stroke = Instance.new("UIStroke", MainFrame)
+stroke.Color = Color3.fromRGB(150, 0, 255)
+stroke.Thickness = 2
+
+-- เปิดตัวด้วยอนิเมชั่น
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+TweenService:Create(MainFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0, 560, 0, 315)
+}):Play()
+
+-- Title Bar
+local TitleBar = Instance.new("Frame", MainFrame)
+TitleBar.Size = UDim2.new(1, 0, 0, 40)
+TitleBar.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 10)
+
+local TitleText = Instance.new("TextLabel", TitleBar)
+TitleText.Size = UDim2.new(1, -190, 1, 0)
+TitleText.Position = UDim2.new(0, 12, 0, 0)
+TitleText.BackgroundTransparency = 1
+TitleText.Text = "⚡ PPX HUB [16:9 x999]"
+TitleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleText.Font = Enum.Font.GothamBold
+TitleText.TextSize = 14
+TitleText.TextXAlignment = Enum.TextXAlignment.Left
+
+-- ปุ่มโปรไฟล์ผู้เล่น (Profile Button)
+local ProfileBtn = Instance.new("TextButton", TitleBar)
+ProfileBtn.Size = UDim2.new(0, 30, 0, 30)
+ProfileBtn.Position = UDim2.new(1, -152, 0.5, -15)
+ProfileBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 80)
+ProfileBtn.Text = "👤"
+ProfileBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ProfileBtn.Font = Enum.Font.GothamBold
+ProfileBtn.TextSize = 14
+Instance.new("UICorner", ProfileBtn).CornerRadius = UDim.new(0, 6)
+
+-- ปุ่มตั้งค่า (Settings)
+local SettingsBtn = Instance.new("TextButton", TitleBar)
+SettingsBtn.Size = UDim2.new(0, 30, 0, 30)
+SettingsBtn.Position = UDim2.new(1, -114, 0.5, -15)
+SettingsBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+SettingsBtn.Text = "⚙️"
+SettingsBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SettingsBtn.Font = Enum.Font.GothamBold
+SettingsBtn.TextSize = 14
+Instance.new("UICorner", SettingsBtn).CornerRadius = UDim.new(0, 6)
+
+-- ปุ่มย่อ / ขยาย (-)
+local MinimizeBtn = Instance.new("TextButton", TitleBar)
+MinimizeBtn.Size = UDim2.new(0, 30, 0, 30)
+MinimizeBtn.Position = UDim2.new(1, -76, 0.5, -15)
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.TextSize = 16
+Instance.new("UICorner", MinimizeBtn).CornerRadius = UDim.new(0, 6)
+
+-- ปุ่มปิด (X)
+local CloseBtn = Instance.new("TextButton", TitleBar)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -38, 0.5, -15)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 13
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 6)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+        Size = UDim2.new(0, 0, 0, 0)
+    }):Play()
+    task.wait(0.3)
+    ScreenGui:Destroy()
+end)
+
+-- ระบบภาษา (Localization Dictionary)
+local currentLang = "TH"
+local Loc = {
+    TH = {
+        walk = "1. เดินเร็ว (WalkSpeed: 55)",
+        esp = "2. ESP ผู้เล่น [Name : ระยะ] (ครบทุกคน)",
+        noclip = "3. เดินทะลุกำแพง (Noclip)",
+        lowgfx = "4. ปรับกราฟิกต่ำสุด",
+        fog = "5. ปิดหมอก & เงา",
+        time = "⏳ เวลาเซิร์ฟเวอร์: ",
+        lock = "7. ล็อกเป้าหมายอัตโนมัติ",
+        fly = "8. บิน (พร้อมปุ่มมือถือ)",
+        hitbox = "9. ปรับ Hitbox ตัวเองให้เล็ก",
+        fpsboost = "10. 🚀 ระบบเร่ง FPS ขั้นสุด (ลื่นหัวแตก)",
+        langname = "🌐 เปลี่ยนภาษา: ไทย (TH)",
+        profiletitle = "ข้อมูลโปรไฟล์ผู้เล่น",
+        username = "ชื่อบัญชี: ",
+        userid = "UID: ",
+        fps = "FPS เฉลี่ย: ",
+        ping = "ปิง (Ping): "
+    },
+    EN = {
+        walk = "1. WalkSpeed (55)",
+        esp = "2. Player ESP [Name : Dist] (All Players)",
+        noclip = "3. Noclip",
+        lowgfx = "4. Lowest Graphics",
+        fog = "5. Disable Fog & Shadows",
+        time = "⏳ Server Time: ",
+        lock = "7. Auto Aim Lock",
+        fly = "8. Fly (Mobile Buttons)",
+        hitbox = "9. Small Hitbox",
+        fpsboost = "10. 🚀 Ultra FPS Boost (Super Smooth)",
+        langname = "🌐 Language: English (EN)",
+        profiletitle = "Player Profile Data",
+        username = "Username: ",
+        userid = "UID: ",
+        fps = "Current FPS: ",
+        ping = "Ping: "
+    },
+    VN = {
+        walk = "1. Tốc độ chạy (55)",
+        esp = "2. ESP Người chơi [Tên : Khoảng cách] (Tất cả)",
+        noclip = "3. Đi xuyên tường (Noclip)",
+        lowgfx = "4. Đồ họa tối thiểu",
+        fog = "5. Tắt sương mù & bóng",
+        time = "⏳ Thời gian Server: ",
+        lock = "7. Khóa mục tiêu tự động",
+        fly = "8. Bay (Nút di động)",
+        hitbox = "9. Thu nhỏ Hitbox",
+        fpsboost = "10. 🚀 Tăng tốc FPS cực đỉnh (Mượt mà)",
+        langname = "🌐 Ngôn ngữ: Tiếng Việt (VN)",
+        profiletitle = "Thông tin người chơi",
+        username = "Tên tài khoản: ",
+        userid = "UID: ",
+        fps = "FPS hiện tại: ",
+        ping = "Độ trễ (Ping): "
+    }
+}
+
+-- Scrolling Container (หน้าฟังก์ชันหลัก)
+local Container = Instance.new("ScrollingFrame", MainFrame)
+Container.Size = UDim2.new(1, -16, 1, -55)
+Container.Position = UDim2.new(0, 8, 0, 48)
+Container.BackgroundTransparency = 1
+Container.CanvasSize = UDim2.new(0, 0, 0, 600)
+Container.ScrollBarThickness = 4
+
+local UIList = Instance.new("UIListLayout", Container)
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIList.SortOrder = Enum.SortOrder.LayoutOrder
+UIList.Padding = UDim.new(0, 8)
+
+-- Settings Panel
+local SettingsPanel = Instance.new("ScrollingFrame", MainFrame)
+SettingsPanel.Size = UDim2.new(1, -16, 1, -55)
+SettingsPanel.Position = UDim2.new(0, 8, 0, 48)
+SettingsPanel.BackgroundTransparency = 1
+SettingsPanel.CanvasSize = UDim2.new(0, 0, 0, 250)
+SettingsPanel.ScrollBarThickness = 4
+SettingsPanel.Visible = false
+
+local SettingsLayout = Instance.new("UIListLayout", SettingsPanel)
+SettingsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+SettingsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SettingsLayout.Padding = UDim.new(0, 8)
+
+-- Profile Panel
+local ProfilePanel = Instance.new("Frame", MainFrame)
+ProfilePanel.Size = UDim2.new(1, -16, 1, -55)
+ProfilePanel.Position = UDim2.new(0, 8, 0, 48)
+ProfilePanel.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+ProfilePanel.BackgroundTransparency = 0.1
+ProfilePanel.Visible = false
+Instance.new("UICorner", ProfilePanel).CornerRadius = UDim.new(0, 8)
+
+local ProfileTitle = Instance.new("TextLabel", ProfilePanel)
+ProfileTitle.Size = UDim2.new(1, 0, 0, 40)
+ProfileTitle.Position = UDim2.new(0, 0, 0, 10)
+ProfileTitle.BackgroundTransparency = 1
+ProfileTitle.Text = "👤 " .. Loc[currentLang].profiletitle
+ProfileTitle.TextColor3 = Color3.fromRGB(0, 255, 150)
+ProfileTitle.Font = Enum.Font.GothamBold
+ProfileTitle.TextSize = 16
+
+local ProfileContent = Instance.new("TextLabel", ProfilePanel)
+ProfileContent.Size = UDim2.new(1, -30, 1, -60)
+ProfileContent.Position = UDim2.new(0, 15, 0, 55)
+ProfileContent.BackgroundTransparency = 1
+ProfileContent.TextColor3 = Color3.fromRGB(230, 230, 230)
+ProfileContent.Font = Enum.Font.GothamMedium
+ProfileContent.TextSize = 13
+ProfileContent.TextXAlignment = Enum.TextXAlignment.Left
+ProfileContent.TextYAlignment = Enum.TextYAlignment.Top
+
+-- อัปเดตข้อมูลในหน้าโปรไฟล์แบบเรียลไทม์
+task.spawn(function()
+    while true do
+        pcall(function()
+            local pName = LocalPlayer.Name
+            local pId = LocalPlayer.UserId
+            local fpsVal = math.floor(1 / RunService.RenderStepped:Wait())
+            local pingVal = math.floor(LocalPlayer:GetNetworkPing() * 1000)
+            
+            ProfileContent.Text = string.format(
+                "• %s@%s\n• %s%d\n• %s%d FPS\n• %s%d ms",
+                Loc[currentLang].username, pName,
+                Loc[currentLang].userid, pId,
+                Loc[currentLang].fps, fpsVal,
+                Loc[currentLang].ping, pingVal
+            )
+        end)
+        task.wait(0.5)
+    end
+end)
+
+-- ปุ่มตั้งค่าภาษา
+local LangBtn = Instance.new("TextButton", SettingsPanel)
+LangBtn.Size = UDim2.new(1, 0, 0, 36)
+LangBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+LangBtn.Text = "  " .. Loc.TH.langname
+LangBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LangBtn.TextSize = 13
+LangBtn.Font = Enum.Font.GothamMedium
+LangBtn.TextXAlignment = Enum.TextXAlignment.Left
+Instance.new("UICorner", LangBtn).CornerRadius = UDim.new(0, 6)
+
+LangBtn.MouseButton1Click:Connect(function()
+    if currentLang == "TH" then
+        currentLang = "EN"
+    elseif currentLang == "EN" then
+        currentLang = "VN"
+    else
+        currentLang = "TH"
+    end
+    LangBtn.Text = "  " .. Loc[currentLang].langname
+    ProfileTitle.Text = "👤 " .. Loc[currentLang].profiletitle
+end)
+
+local function addSettingOption(text, callback)
+    local opt = Instance.new("TextButton", SettingsPanel)
+    opt.Size = UDim2.new(1, 0, 0, 36)
+    opt.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+    opt.Text = "  " .. text
+    opt.TextColor3 = Color3.fromRGB(255, 255, 255)
+    opt.TextSize = 13
+    opt.Font = Enum.Font.GothamMedium
+    opt.TextXAlignment = Enum.TextXAlignment.Left
+    Instance.new("UICorner", opt).CornerRadius = UDim.new(0, 6)
+    opt.MouseButton1Click:Connect(callback)
+end
+
+addSettingOption("🎨 เปลี่ยนสีธีมขอบ (สลับ ม่วง / เขียว / ฟ้า)", function()
+    if stroke.Color == Color3.fromRGB(150, 0, 255) then
+        stroke.Color = Color3.fromRGB(0, 255, 100)
+    elseif stroke.Color == Color3.fromRGB(0, 255, 100) then
+        stroke.Color = Color3.fromRGB(0, 150, 255)
+    else
+        stroke.Color = Color3.fromRGB(150, 0, 255)
+    end
+end)
+
+addSettingOption("🔄 รีเซ็ตตำแหน่งหน้าต่าง UI", function()
+    MainFrame.Position = UDim2.new(0.5, -280, 0.5, -157.5)
+end)
+
+-- ระบบสลับหน้าต่าง (Tabs Toggle)
+local currentTab = "Main"
+SettingsBtn.MouseButton1Click:Connect(function()
+    if currentTab ~= "Settings" then
+        currentTab = "Settings"
+        Container.Visible = false
+        ProfilePanel.Visible = false
+        SettingsPanel.Visible = true
+        SettingsBtn.BackgroundColor3 = Color3.fromRGB(120, 0, 255)
+        ProfileBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 80)
+    else
+        currentTab = "Main"
+        SettingsPanel.Visible = false
+        Container.Visible = true
+        SettingsBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+    end
+end)
+
+ProfileBtn.MouseButton1Click:Connect(function()
+    if currentTab ~= "Profile" then
+        currentTab = "Profile"
+        Container.Visible = false
+        SettingsPanel.Visible = false
+        ProfilePanel.Visible = true
+        ProfileBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 120)
+        SettingsBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+    else
+        currentTab = "Main"
+        ProfilePanel.Visible = false
+        Container.Visible = true
+        ProfileBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 80)
+    end
+end)
+
+-- ปุ่มย่อ / ขยาย UI
+local isMinimized = false
+MinimizeBtn.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    if isMinimized then
+        SettingsPanel.Visible = false
+        Container.Visible = false
+        ProfilePanel.Visible = false
+        currentTab = "Main"
+        SettingsBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+        ProfileBtn.BackgroundColor3 = Color3.fromRGB(40, 120, 80)
+        TweenService:Create(MainFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quad), {
+            Size = UDim2.new(0, 560, 0, 40)
+        }):Play()
+        MinimizeBtn.Text = "+"
+    else
+        Container.Visible = true
+        TweenService:Create(MainFrame, TweenInfo.new(0.25, Enum.EasingStyle.Back), {
+            Size = UDim2.new(0, 560, 0, 315)
+        }):Play()
+        MinimizeBtn.Text = "-"
+    end
+end)
+
+local function createToggle(keyName, callback)
+    local btn = Instance.new("TextButton", Container)
+    btn.Size = UDim2.new(1, 0, 0, 36)
+    btn.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+    btn.Text = "  " .. Loc.TH[keyName]
+    btn.TextColor3 = Color3.fromRGB(200, 200, 200)
+    btn.TextSize = 13
+    btn.Font = Enum.Font.GothamMedium
+    btn.TextXAlignment = Enum.TextXAlignment.Left
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+    task.spawn(function()
+        while true do
+            pcall(function()
+                btn.Text = "  " .. Loc[currentLang][keyName]
+            end)
+            task.wait(1)
+        end
+    end)
+
+    local indicator = Instance.new("Frame", btn)
+    indicator.Size = UDim2.new(0, 12, 0, 12)
+    indicator.Position = UDim2.new(1, -22, 0.5, -6)
+    indicator.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    Instance.new("UICorner", indicator).CornerRadius = UDim.new(1, 0)
+
+    local active = false
+    btn.MouseButton1Click:Connect(function()
+        active = not active
+        TweenService:Create(indicator, TweenInfo.new(0.2), {
+            BackgroundColor3 = active and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(80, 80, 80)
+        }):Play()
+        btn.TextColor3 = active and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(200, 200, 200)
+        
+        pcall(function() callback(active) end)
+    end)
+end
+
+-- ================= ฟังก์ชันทั้งหมด =================
+
+createToggle("walk", function(state)
+    RunService.Heartbeat:Connect(function()
+        if state and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = 55
+        elseif not state and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        end
+    end)
+end)
+
+-- [แก้ไขระบบ ESP ให้แสดงผลครบทุกคนแบบเสถียร ไม่ตกหล่น]
+local espActive = false
+local espFolder = Instance.new("Folder", guiParent)
+espFolder.Name = "PPX_ESP_Folder"
+
+createToggle("esp", function(state)
+    espActive = state
+    if not state then 
+        espFolder:ClearAllChildren() 
+    end
+end)
+
+RunService.RenderStepped:Connect(function()
+    if not espActive then return end
+    
+    -- ล้าง ESP เก่าแล้วสร้างใหม่ทุกเฟรมเพื่อให้จับตัวผู้เล่นใหม่/ผู้เล่นที่เกิดใหม่ได้ครบ 100%
+    espFolder:ClearAllChildren()
+    
+    local myChar = LocalPlayer.Character
+    local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+    
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character then
+            local char = p.Character
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            local head = char:FindFirstChild("Head")
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            
+            if hrp and head and hum and hum.Health > 0 then
+                local dist = myHrp and math.floor((hrp.Position - myHrp.Position).Magnitude) or 0
+                
+                local bg = Instance.new("BillboardGui")
+                bg.Name = "ESP_" .. p.Name
+                bg.Adornee = head
+                bg.Size = UDim2.new(0, 200, 0, 40)
+                bg.StudsOffset = Vector3.new(0, 2.5, 0)
+                bg.AlwaysOnTop = true
+                
+                local txt = Instance.new("TextLabel", bg)
+                txt.Size = UDim2.new(1, 0, 1, 0)
+                txt.BackgroundTransparency = 1
+                txt.TextColor3 = Color3.fromRGB(255, 50, 50)
+                txt.TextStrokeTransparency = 0.2
+                txt.TextSize = 13
+                txt.Font = Enum.Font.GothamBold
+                txt.Text = string.format("[%s : %dm]", p.DisplayName or p.Name, dist)
+                
+                bg.Parent = espFolder
+            end
+        end
+    end
+end)
+
+local noclipConn
+createToggle("noclip", function(state)
+    if state then
+        noclipConn = RunService.Stepped:Connect(function()
+            if LocalPlayer.Character then
+                for _, part in ipairs(LocalPlayer.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then part.CanCollide = false end
+                end
+            end
+        end)
+    else
+        if noclipConn then noclipConn:Disconnect() end
+    end
+end)
+
+createToggle("lowgfx", function(state)
+    if state then
+        pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+        for _, v in ipairs(Workspace:GetDescendants()) do
+            if v:IsA("BasePart") then v.Material = Enum.Material.SmoothPlastic v.Reflectance = 0 end
+        end
+    end
+end)
+
+createToggle("fog", function(state)
+    if state then
+        Lighting.GlobalShadows = false
+        Lighting.FogEnd = 9e9
+        for _, v in ipairs(Lighting:GetChildren()) do
+            if v:IsA("Atmosphere") or v:IsA("PostEffect") or v:IsA("Sky") then v.Enabled = false end
+        end
+    else
+        Lighting.GlobalShadows = true
+    end
+end)
+
+local timeBtn = Instance.new("TextButton", Container)
+timeBtn.Size = UDim2.new(1, 0, 0, 36)
+timeBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+timeBtn.Text = "⏳ เวลาเซิร์ฟเวอร์: 00:00:00"
+timeBtn.TextColor3 = Color3.fromRGB(0, 255, 200)
+timeBtn.TextSize = 13
+timeBtn.Font = Enum.Font.GothamMedium
+Instance.new("UICorner", timeBtn).CornerRadius = UDim.new(0, 6)
+
+task.spawn(function()
+    while true do
+        pcall(function()
+            timeBtn.Text = Loc[currentLang].time .. Lighting.TimeOfDay
+        end)
+        task.wait(1)
+    end
+end)
+
+local lockActive = false
+createToggle("lock", function(state) lockActive = state end)
+
+RunService.RenderStepped:Connect(function()
+    if lockActive and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        local target, minDist = nil, math.huge
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("Head") then
+                local dist = (p.Character.Head.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude
+                if dist < minDist then minDist = dist target = p end
+            end
+        end
+        if target and target.Character and target.Character:FindFirstChild("Head") then
+            Workspace.CurrentCamera.CFrame = CFrame.new(Workspace.CurrentCamera.CFrame.Position, target.Character.Head.Position)
+        end
+    end
+end)
+
+local flyActive = false
+local flySpeed = 50
+local flyGui
+
+createToggle("fly", function(state)
+    flyActive = state
+    local char = LocalPlayer.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+
+    if flyActive then
+        local bv = Instance.new("BodyVelocity", hrp)
+        bv.Name = "PPX_FlyV"
+        bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+        bv.Velocity = Vector3.new(0, 0, 0)
+
+        local bg = Instance.new("BodyGyro", hrp)
+        bg.Name = "PPX_FlyG"
+        bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+        bg.CFrame = hrp.CFrame
+
+        flyGui = Instance.new("ScreenGui", guiParent)
+flyGui.Name = "PPX_FlyCtrl"
+
+        local up = Instance.new("TextButton", flyGui)
+        up.Size = UDim2.new(0, 50, 0, 50)
+        up.Position = UDim2.new(1, -70, 0.5, -60)
+        up.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+        up.Text = "▲"
+        up.TextColor3 = Color3.fromRGB(255, 255, 255)
+        up.Font = Enum.Font.GothamBold
+        up.TextSize = 18
+        Instance.new("UICorner", up).CornerRadius = UDim.new(1, 0)
+
+        local down = Instance.new("TextButton", flyGui)
+        down.Size = UDim2.new(0, 50, 0, 50)
+        down.Position = UDim2.new(1, -70, 0.5, 5)
+        down.BackgroundColor3 = Color3.fromRGB(255, 100, 0)
+        down.Text = "▼"
+        down.TextColor3 = Color3.fromRGB(255, 255, 255)
+        down.Font = Enum.Font.GothamBold
+        down.TextSize = 18
+        Instance.new("UICorner", down).CornerRadius = UDim.new(1, 0)
+
+        local moveY = 0
+        up.MouseButton1Down:Connect(function() moveY = 40 end)
+        up.MouseButton1Up:Connect(function() moveY = 0 end)
+        down.MouseButton1Down:Connect(function() moveY = -40 end)
+        down.MouseButton1Up:Connect(function() moveY = 0 end)
+
+        task.spawn(function()
+            while flyActive and char and hrp do
+                bg.CFrame = Workspace.CurrentCamera.CFrame
+                bv.Velocity = (Workspace.CurrentCamera.CFrame.LookVector * flySpeed) + Vector3.new(0, moveY, 0)
+                task.wait()
+            end
+            if bv then bv:Destroy() end
+            if bg then bg:Destroy() end
+        end)
+    else
+        if hrp:FindFirstChild("PPX_FlyV") then hrp.PPX_FlyV:Destroy() end
+        if hrp:FindFirstChild("PPX_FlyG") then hrp.PPX_FlyG:Destroy() end
+        if flyGui then flyGui:Destroy() end
+    end
+end)
+
+createToggle("hitbox", function(state)
+    if state and LocalPlayer.Character then
+        for _, part in ipairs(LocalPlayer.Character:GetDescendants()) do
+            if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+                part.Size = Vector3.new(0.1, 0.1, 0.1)
+            end
+        end
+    elseif LocalPlayer.Character then
+        LocalPlayer.Character:BreakJoints()
+    end
+end)
+
+-- [แก้ไขระบบเร่งความเร็ว FPS ให้ลื่นหัวแตกแบบครอบคลุมทั้งแมพและวัตถุใหม่ที่เกิดทีหลัง]
+createToggle("fpsboost", function(state)
+    if state then
+        pcall(function()
+            -- ปรับระดับกราฟิกของ Roblox เป็นต่ำสุด
+            UserSettings():GetService("UserGameSettings").SavedQualityLevel = Enum.SavedQualityLevel.Level01
+            Lighting.GlobalShadows = false
+            Lighting.Brightness = 1
+            
+            -- ปิดเอฟเฟกต์และลดภาระเรนเดอร์ของวัตถุเดิมในแมพ
+            for _, v in ipairs(Workspace:GetDescendants()) do
+                if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") or v:IsA("Beam") then
+                    v.Enabled = false
+                elseif v:IsA("BasePart") then
+                    v.Material = Enum.Material.SmoothPlastic
+                    v.CastShadow = false
+                elseif v:IsA("Decal") or v:IsA("Texture") then
+                    v.Transparency = 1
+                end
+            end
+            
+            -- ดักจับวัตถุใหม่ๆ ที่ถูกโหลดเพิ่มเข้ามาในเกม (เช่น เอฟเฟกต์สกิล หรือระเบิด) เพื่อเคลียร์ทิ้งทันที
+            Workspace.DescendantAdded:Connect(function(v)
+                pcall(function()
+                    if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") or v:IsA("Beam") then
+                        v.Enabled = false
+                    elseif v:IsA("BasePart") then
+                        v.Material = Enum.Material.SmoothPlastic
+                        v.CastShadow = false
+                    elseif v:IsA("Decal") or v:IsA("Texture") then
+                        v.Transparency = 1
+                    end
+                end)
+            end)
+        end)
+    end
+end)
